@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendedor</title>
+</head>
+<body>
+  <h1>Vendedor sem moedas — calculadora</h1>
+  <label>
+    Valor do produto (ex: 13.83): 
+    <input id="price" type="text" placeholder="13.83">
+  </label>
+  <button id="calc">Calcular</button>
+
+  <p id="result"></p>
+
+  <script src="vendedor.js">
+    function allowedPayment(rawPrice) {
+      
+      const num = Number(String(rawPrice).replace(',', '.'));
+      if (Number.isNaN(num)) return null;
+      
+      const integer = Math.trunc(num); 
+      return integer;
+    }
+
+    document.getElementById('calc').addEventListener('click', () => {
+      const input = document.getElementById('price').value;
+      const pay = allowedPayment(input);
+      const resultEl = document.getElementById('result');
+
+      if (pay === null) {
+        resultEl.textContent = 'Valor inválido. Use números (ex: 13.83).';
+        return;
+      }
+
+      const formatted = pay.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 });
+      resultEl.textContent = `Você pode pagar: ${formatted}`;
+    });
+  </script>
+</body>
+</html>
